@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isaac WotL Eternal: 113 Secrets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #101010;
+            --card: #202020;
+            --text: #dcdcdc;
+            --accent: #c0392b; /* Rouge sang */
+            --gold: #f39c12;
+            --dim: #555;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Press Start 2P', cursive;
+            margin: 0;
+            padding: 20px;
+            font-size: 10px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 { color: var(--accent); margin: 0 0 10px 0; text-shadow: 2px 2px 0 #000; }
+        
+        .progress-container {
+            background: #000;
+            border: 2px solid var(--dim);
+            height: 25px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            background: var(--accent);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; text-shadow: 1px 1px 0 #000;
+            z-index: 2;
+        }
+
+        .controls {
+            display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center;
+        }
+
+        button {
+            background: var(--card); border: 1px solid var(--dim);
+            color: var(--text); padding: 10px; cursor: pointer;
+            font-family: inherit; font-size: 8px;
+        }
+        
+        button:hover, button.active { border-color: var(--gold); color: var(--gold); }
+        button.reset { border-color: var(--accent); color: var(--accent); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid #333;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+        }
+
+        .card:hover { border-color: var(--dim); background: #252525; }
+
+        .card.done {
+            background: #000;
+            border-color: var(--gold);
+            opacity: 0.6;
+        }
+
+        .card.done .title { text-decoration: line-through; color: #666; }
+        .card.done::after {
+            content: "OK"; position: absolute; right: 5px; top: 5px;
+            color: var(--gold); font-size: 8px;
+        }
+
+        .id-badge {
+            background: #000; color: var(--dim);
+            padding: 2px 4px; margin-right: 8px;
+            font-size: 8px; min-width: 25px; text-align: center;
+        }
+
+        .card.eternal .id-badge { color: var(--accent); }
+
+        .content { display: flex; flex-direction: column; }
+        .title { color: var(--gold); font-size: 9px; margin-bottom: 3px; }
+        .desc { color: #888; font-size: 7px; line-height: 1.3; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>SECRETS (1-113)</h1>
+        <div>WotL: Eternal Edition 1.666</div>
+    </header>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="bar"></div>
+        <div class="progress-text" id="progText">0 / 113</div>
+    </div>
+
+    <div class="controls">
+        <button onclick="filter('all')" class="active">Tout</button>
+        <button onclick="filter('missing')">Manquants</button>
+        <button onclick="filter('vanilla')">Vanilla (1-98)</button>
+        <button onclick="filter('eternal')">Eternal (99-113)</button>
+        <button onclick="reset()" class="reset">Reset</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+</div>
+
+<script>
+    // LISTE EXACTE 1 à 113
+    const secretsDB = [
+        // --- PAGE 1 ---
+//Basic Progression Unlocks
+        {id:1, t:"A Radioactive Spider", d:"Finish The Basement. (Collectible item)"},
+        {id:2, t:"Spelunker", d:"Finish The Caves. (Collectible item)"},
+        {id:3, t:"The Womb", d:"Finish The Depths. (Opens level/chapter)"},
+        {id:4, t:"Monstro's Tooth", d:"Defeat every regular boss from The Basement. (Activated item)"},
+        {id:5, t:"Lil Chubby", d:"Defeat every regular boss from The Caves. (Collectible item)"},
+        {id:6, t:"Loki's Horn", d:"Defeat every regular boss from The Depths. (Collectible item)"},
+//Character and Combo Unlocks
+        {id:7, t:"Cain", d:"Get 55 pennies in a single playthrough. (Playable Character)"},
+        {id:8, t:"The Lucky Foot", d:"Get 55 pennies in a single playthrough. (Collectible item)"},
+        {id:9, t:"Magdalene", d:"Get 7 health containers in a single playthrough. (Playable Character)"},
+        {id:10, t:"The Yum Heart", d:"Get 7 health containers in a single playthrough. (Activated item)"},
+        {id:11, t:"Judas", d:"Defeat the boss in The Womb 2 for the first time. (Playable Character)"},
+        {id:12, t:"The Book of Belial", d:"Defeat the boss in The Womb 2 for the first time. (Activated item)"},
+        {id:13, t:"???", d:"Defeat the boss in The Womb 2 for the tenth time. (Playable Character)"},
+        {id:14, t:"A Poop", d:"Defeat the boss in The Womb 2 for the tenth time. (Activated item)"},
+//Game Completion Unlocks
+        {id:15, t:"A Noose", d:"Defeat the boss in The Womb 2 for the second time. (Collectible item)"},
+        {id:16, t:"The Nail", d:"Defeat the boss in The Womb 2 for the third time. (Activated item)"},
+        {id:17, t:"A Quarter", d:"Defeat the boss in The Womb 2 for the fourth time. (Collectible item)"},
+        {id:18, t:"A Fetus In A Jar", d:"Defeat the boss in The Womb 2 for the fifth time. (Collectible item)"},
+        {id:19, t:"Everything is Terrible!!!", d:"Defeat the boss in The Womb 2 for the sixth time. (Difficulty Increase)"},
+        {id:20, t:"The Wafer", d:"Defeat the boss in The Womb 2 for the seventh time. (Collectible item)"},
+        {id:21, t:"Money = Power", d:"Defeat the boss in The Womb 2 for the eighth time. (Collectible item)"},
+        {id:22, t:"It Lives!", d:"Defeat the boss in The Womb 2 for the ninth time. (New Boss)"},
+        {id:23, t:"A Cross", d:"Defeat the boss in The Womb 2 with Magdalene. (Collectible item)"},
+        {id:24, t:"A Bag of Pennies", d:"Defeat the boss in The Womb 2 with Cain. (Collectible item)"},
+        {id:25, t:"A Robo-Baby!", d:"Defeat the boss in The Womb 2 with Judas. (Collectible item)"},
+        {id:26, t:"The D6", d:"Defeat the boss in The Womb 2 with ???. (Activated item)"},
+//Special Bosses and Loot
+        {id:27, t:"Something from the Future!", d:"Finish the Basement 25 times. (New Boss)"},
+        {id:28, t:"Little Steven", d:"Defeat Steven (alternate boss). (Collectible item)"},
+        {id:29, t:"Something Cute", d:"Finish the Caves 20 times. (New Boss)"},
+        {id:30, t:"Little C.H.A.D.", d:"Defeat C.H.A.D. (alternate boss). (Collectible item)"},
+        {id:31, t:"Something Sticky", d:"Finish the Depths 30 times. (New Boss)"},
+        {id:32, t:"Little Gish", d:"Defeat Gish (alternate boss). (Collectible item)"},
+        {id:33, t:"The Harbingers", d:"Defeat the Boss in The Depths 2. (New Bosses)"},
+        {id:34, t:"The Book of Revelations", d:"Defeat any Harbinger/Horseman. (Activated item)"},
+        {id:35, t:"A Cube of Meat", d:"Defeat the Boss in The Depths 2. (Collectible item)"},
+        {id:36, t:"The Book of Sins", d:"Defeat all of the Seven Deadly Sins over multiple playthroughs. (Activated item)"},
+//Separate Task Based
+        {id:37, t:"A Small Rock", d:"Destroy 50 tinted rocks over multiple playthroughs. (Collectible item)"},
+        {id:38, t:"Mr. Mega!", d:"Destroy 10 tinted rocks over multiple playthroughs. (Collectible item)"},
+        {id:39, t:"A Halo", d:"Defeat the Boss in The depths 2 (Mom) by using the Bible. (Collectible item)"},
+        {id:40, t:"Mom's Contact", d:"Collect Mom’s eye and another Mom item in the same playthrough. (Collectible item)"},
+        {id:41, t:"A Gamekid", d:"Visit Arcades enough times over multiple playthroughs. (Activated item)"},
+        {id:42, t:"Mom's Pill Bottle", d:"Use several Blood Donation Machines in multiple playthroughs. (Activated item)"},
+        {id:43, t:"The Common Cold", d:"Collect any two of the following: Roid Rage, The Virus, and Growth Hormones, in the same playthrough. (Collectible item)"},
+        {id:44, t:"A Bandage", d:"Make a Meat Boy (obtain 4 Cubes of Meat in the same playthrough) (Collectible item)"},
+        {id:45, t:"The Necronomicon", d:"Use the Death Card 4 times over multiple playthroughs. (Activated item)"},
+        {id:46, t:"The Parasite", d:"Collect two \"dead things\" (Bob's Rotten Head, Dead Cat, Max's Head, Tammy's Head) in a single playthrough. (Collectible item)"},
+        {id:47, t:"The Pinking Shears", d:"Die 100 times. (Activated item)"},
+        {id:48, t:"The Bean", d:"Destroy 50 piles of poop over multiple playthroughs. (Activated item)"},
+        {id:49, t:"A Lump of Coal!?", d:"Defeat Krampus. (Collectible item)"},
+//No Damage Achievements
+        {id:50, t:"Basement Boy", d:"Finish the two Basement/Cellar levels without taking any damage. (You just need to kill the bosses, you don't have to clear all of the rooms)."},
+        {id:51, t:"Spelunker Boy", d:"Finish the two Caves/Catacombs levels without taking any damage. (You just need to kill the bosses, you don't have to clear all of the rooms)."},
+        {id:52, t:"Dark Boy", d:"Finish the two Depths/Necropolis levels without taking any damage. (You just need to kill the bosses, you don't have to clear all of the rooms)."},
+        {id:53, t:"Mama's Boy", d:"Finish the Womb/Utero levels without taking any damage. (You just need to kill the bosses, you don't have to clear all of the rooms)."},
+//Halloween Update
+        {id:54, t:"The Razor", d:"Finish The Womb with Eve. (Activated item)"},
+        {id:55, t:"Mom's Knife", d:"Kill Satan with Isaac. (Collectible Item)"},
+        {id:56, t:"Eve", d:"Make 2 Separate Devil Room Deals in one playthrough. (Playable Character)"},
+        {id:57, t:"A Curse", d:"Make 2 Separate Devil Room Deals in one playthrough. (Collectible Item)"},
+        {id:58, t:"The Monster Manuel", d:"Kill Satan with Judas. (Activated Item)"},
+        {id:59, t:"A Dead Bird", d:"Make 2 Separate Devil Room Deals in one playthrough. (Collectible Item)"},
+        {id:60, t:"A Bag of Bombs", d:"Kill Satan with Cain. (Collectible Item)"},
+        {id:61, t:"Guardian Angel", d:"Kill Satan with Maggy. (Collectible Item)"},
+        {id:62, t:"A Demon Baby", d:"Kill Satan with Eve. (Collectible Item)"},
+        {id:63, t:"A Forget Me Now", d:"Kill Satan with ???. (Activated/Consumable Item) [Takes up your item slot and dissapears when used]"},
+        {id:64, t:"Golden God!", d:"Unlock all secrets and complete the Collection.This achievement can be gained by collecting all but one of the items if you have defeated Krampus and found the lump of coal."},
+        //Wrath of the Lamb In-Game Secrets List
+//Characters
+        {id:65, t:"Samson", d:"Complete Depths 2, but pass on 2 Treasure Rooms. (Playable Character)"},
+//Game Completion Unlocks
+        {id:66, t:"The D20", d:"Complete the Cathedral as Isaac. (Activated Item)"},
+        {id:67, t:"The Crucifix", d:"Complete the Cathedral as Maggy. (Collectible Item)"},
+        {id:68, t:"Abel", d:"Complete the Cathedral as Cain. (Collectible Item)"},
+        {id:69, t:"Curved Horn", d:"Complete the Cathedral as Judas. (Trinket)"},
+        {id:70, t:"Sacrificial Knife", d:"Complete the Cathedral as Eve. (Collectible Item)"},
+        {id:71, t:"Rainbow Baby <3", d:"Complete the Cathedral as ???. (Collectible Item)"},
+        {id:72, t:"Blood Lust", d:"Complete Womb 2 as Samson. (Collectible Item)"},
+        {id:73, t:"Blood Rights", d:"Complete Sheol as Samson. (Activated Item)"},
+        {id:74, t:"Bloody Penny", d:"Complete the Cathedral as Samson. (Trinket)"},
+        {id:75, t:"The Polaroid", d:"Complete the Cathedral six times. (Trinket)"},
+//The Chest
+        {id:76, t:"Isaac's Head", d:"Complete The Chest as Isaac. (Trinket)"},
+        {id:77, t:"Maggy's Faith", d:"Complete The Chest as Maggy. (Trinket)"},
+        {id:78, t:"Cain's Eye", d:"Complete The Chest as Cain. (Trinket)"},
+        {id:79, t:"Juda's Tongue", d:"Complete The Chest as Judas. (Trinket)"},
+        {id:80, t:"Eve's Bird Foot", d:"Complete The Chest as Eve. (Trinket) [V 1.48: Unlocked by completing the Chest as ??? instead]"},
+        {id:81, t:"???'s Soul", d:"Complete The Chest as ???. (Trinket) [V 1.48: Unlocked by completing the Chest as Eve instead]"},
+        {id:82, t:"Samson's Lock", d:" Complete The Chest as Samson. (Trinket)"},
+//Challenges
+        {id:83, t:"The Candle", d:"Complete Challenge 1. (Activated item)"},
+        {id:84, t:"Lucky Toe!", d:"Complete Challenge 2. (Trinket)"},
+        {id:85, t:"Burnt Penny", d:"Complete Challenge 3. (Trinket)"},
+        {id:86, t:"Guppy's Tail", d:"Complete Challenge 4. (Collectible item)"},
+        {id:87, t:"A Fish Head", d:"Complete Challenge 5. (Trinket)"},
+        {id:88, t:"Mega Fetus", d:"Complete Challenge 6. (Collectible item)"},
+        {id:89, t:"Super Fan", d:"Complete Challenge 7. (Collectible Item)"},
+        {id:90, t:"Spider Butt", d:"Complete Challenge 8. (Activated item)"},
+        {id:91, t:"Counterfeit Coin", d:"Complete Challenge 9. (Trinket)"},
+        {id:92, t:"The Egg Sack", d:"Complete Challenge 10 (Collectible item)"},
+//Task Based
+        {id:93, t:"Guppy's Hairball", d:"Transform Isaac into Guppy. (Collectible item)"},
+        {id:94, t:"Dad's Key", d:"Complete The Chest with any character. (Activated item)"},
+        {id:95, t:"!Platinum God!", d:"Collect 198 items and unlock all other 97 secrets."},
+        {id:96, t:"A Forgotten Horseman", d:"Destroy a total of 30 Tinted Rocks. (New Boss - Conquest)"},
+        {id:97, t:"Something Icky!", d:"Complete the Womb or Utero 15 times. (New boss - Triachnid)"},
+        {id:98, t:"The Lef Hand", d:"Unlocked by defeating Ultra Pride. (Trinket)"},
+        //Eternal Edition In-Game Secrets List
+//The Chest
+        {id:99, t:"You Are Eternal", d:"Complete The Chest as Isaac in Hard Mode."},
+        {id:100, t:"You Are Eternal", d:"Complete The Chest as Maggy in Hard Mode."},
+        {id:101, t:"You Are Eternal", d:"Complete The Chest as Cain in Hard Mode."},
+        {id:102, t:"You Are Eternal", d:"Complete The Chest as Judas in Hard Mode."},
+        {id:103, t:"You Are Eternal", d:"Complete The Chest as Eve in Hard Mode."},
+        {id:104, t:"You Are Eternal", d:"Complete The Chest as ??? in Hard Mode."},
+        {id:105, t:"You Are Eternal", d:"Complete The Chest as Samson in Hard Mode."},
+//Task Based
+        {id:106, t:"Eternal Mom", d:""},
+        {id:107, t:"Eternal Heart", d:"Defeat Mom’s Heart/It Lives in Hard Mode."},
+        {id:108, t:"Eternal Life!!!", d:"Gain 7 health upgrades from Eternal Hearts."},
+        {id:109, t:"Eternal Satan", d:"Defeat Satan in Hard Mode."},
+        {id:110, t:"Eternal Isaac", d:"Defeat Isaac in Hard Mode."},
+        {id:111, t:"Eternal Blue...", d:"Defeat ??? in Hard Mode."},
+        {id:112, t:"Eternal Personalities", d:"Complete The Chest with every character in Hard Mode."},
+        {id:113, t:"!!Eternal God!!", d:"Unlock all other secrets."},
+        
+    ];
+
+    let completed = JSON.parse(localStorage.getItem('isaac_113_progress')) || [];
+
+    const grid = document.getElementById('grid');
+    const bar = document.getElementById('bar');
+    const progText = document.getElementById('progText');
+
+    function render(filterMode = 'all') {
+        grid.innerHTML = '';
+        
+        const filtered = secretsDB.filter(s => {
+            if (filterMode === 'all') return true;
+            if (filterMode === 'missing') return !completed.includes(s.id);
+            if (filterMode === 'vanilla') return s.id <= 98;
+            if (filterMode === 'eternal') return s.id >= 99;
+            return true;
+        });
+
+        filtered.forEach(s => {
+            const isDone = completed.includes(s.id);
+            const isEternal = s.id >= 98;
+            
+            const card = document.createElement('div');
+            card.className = `card ${isDone ? 'done' : ''} ${isEternal ? 'eternal' : ''}`;
+            card.onclick = () => toggle(s.id);
+
+            card.innerHTML = `
+                <div class="id-badge">#${s.id}</div>
+                <div class="content">
+                    <span class="title">${s.t}</span>
+                    <span class="desc">${s.d}</span>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        updateStats();
+        
+        // Update Buttons state
+        document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+        // Simple logic for button highlight (approximate for simplicity in one file)
+        const btns = document.querySelectorAll('.controls button');
+        if(filterMode === 'all') btns[0].classList.add('active');
+        if(filterMode === 'missing') btns[1].classList.add('active');
+        if(filterMode === 'vanilla') btns[2].classList.add('active');
+        if(filterMode === 'eternal') btns[3].classList.add('active');
+    }
+
+    function toggle(id) {
+        if (completed.includes(id)) {
+            completed = completed.filter(i => i !== id);
+        } else {
+            completed.push(id);
+        }
+        localStorage.setItem('isaac_113_progress', JSON.stringify(completed));
+        const activeBtn = document.querySelector('.controls button.active');
+        let mode = 'all';
+        if(activeBtn.innerText.includes('Manquants')) mode = 'missing';
+        if(activeBtn.innerText.includes('Vanilla')) mode = 'vanilla';
+        if(activeBtn.innerText.includes('Eternal')) mode = 'eternal';
+        
+        render(mode);
+    }
+
+    function updateStats() {
+        const total = 113;
+        const current = completed.length;
+        const pct = Math.round((current / total) * 100);
+        
+        bar.style.width = `${pct}%`;
+        progText.innerText = `${current} / ${total} (${pct}%)`;
+    }
+
+    function filter(mode) {
+        render(mode);
+    }
+
+    function reset() {
+        if(confirm("Tout effacer ?")) {
+            completed = [];
+            localStorage.setItem('isaac_113_progress', JSON.stringify([]));
+            render('all');
+        }
+    }
+
+    // Init
+    render();
+
+</script>
+</body>
+</html>
